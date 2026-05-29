@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5AGE DENIM | ARCHIVE & METAVERSE LABORATORY</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-color: #ffffff;
+            --accent-neon: #00ff66;
+            --accent-cyber: #ff0055;
+            --muted-gray: #444444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 255, 102, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 102, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Scanline Glitch Effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 99999;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: #fff;
+            text-shadow: 2px 2px var(--accent-cyber), -2px -2px var(--accent-neon);
+            animation: glitch 3s infinite;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+            padding: 5px 10px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            border-color: var(--accent-neon);
+            color: var(--accent-neon);
+            box-shadow: 0 0 10px var(--accent-neon);
+        }
+
+        /* Hero / Gateway */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 8vw;
+            line-height: 0.8;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 1px #fff;
+            margin-bottom: 20px;
+        }
+
+        .hero-stats {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            font-size: 0.7rem;
+            color: var(--muted-gray);
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        /* Laboratory / Windows Grid */
+        .lab-section {
+            padding: 60px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            border-left: 4px solid var(--accent-cyber);
+            padding-left: 15px;
+            letter-spacing: 2px;
+        }
+
+        .window-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        /* OS-Style State-of-the-Art Windows */
+        .cyber-window {
+            background: #0d0d0d;
+            border: 1px solid var(--muted-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+        }
+
+        .cyber-window:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-neon);
+        }
+
+        .window-header {
+            background: #161616;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--muted-gray);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #aaa;
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #333;
+        }
+        .cyber-window:hover .dot-red { background: var(--accent-cyber); }
+
+        .window-body {
+            position: relative;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        /* Placeholders acting as raw blueprint graphics */
+        .drop-01 { background-image: url('https://unsplash.com'); }
+        .drop-02 { background-image: url('https://unsplash.com'); }
+        .macro-01 { background-image: url('https://unsplash.com'); }
+        .macro-02 { background-image: url('https://unsplash.com'); }
+
+        .window-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            transform: translateY(50px);
+            transition: transform 0.3s;
+        }
+
+        .cyber-window:hover .window-overlay {
+            transform: translateY(0);
+        }
+
+        .window-tag {
+            background: var(--accent-cyber);
+            color: #fff;
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .window-spec {
+            font-size: 0.65rem;
+            color: var(--accent-neon);
+            margin-top: 5px;
+        }
+
+        /* Interactive Target Crosshair Overlay */
+        .crosshair-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            border: 20px solid transparent;
+            transition: all 0.3s;
+        }
+        .cyber-window:hover .crosshair-layer {
+            border: 10px solid rgba(0, 255, 102, 0.1);
+            background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.4) 100%);
+        }
+
+        /* Footer Matrix */
+        footer {
+            border-top: 1px solid var(--muted-gray);
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--muted-gray);
+            margin-top: 100px;
+        }
+
+        /* Glitch Keyframes */
+        @keyframes glitch {
+            0% { text-shadow: 2px 2px var(--accent-cyber), -2px -2px var(--accent-neon); }
+            2% { text-shadow: -3px 2px var(--accent-neon), 3px -2px var(--accent-cyber); }
+            4% { text-shadow: 2px -3px var(--accent-cyber), -2px 3px var(--accent-neon); }
+            6% { text-shadow: 2px 2px var(--accent-cyber), -2px -2px var(--accent-neon); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 14vw; }
+            .window-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">5AGE DENIM</div>
+        <nav>
+            <a href="#archive">Archive</a>
+            <a href="#laboratory">Laboratory</a>
+            <a href="#system">Terminal</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>5AGE//DENIM</h1>
+        <p style="letter-spacing: 8px; text-transform: uppercase; font-size: 0.9rem; color: var(--accent-neon);">Heavyweight Deconstruction Laboratory</p>
+        
+        <div class="hero-stats">
+            SYS.LOC // ARLINGTON_TX<br>
+            CORE_MAT // 18OZ_RAW_SELVEDGE<br>
+            STATUS // LIVE_ARCHIVE_ACTIVE
+        </div>
+    </section>
+
+    <!-- ARCHIVE WINDOWS -->
+    <section class="lab-section" id="archive">
+        <div class="section-title">HISTORICAL DROPS // VAULT SECTOR</div>
+        <div class="window-grid">
+            
+            <!-- Window 1: Drop 001 -->
+            <div class="cyber-window">
+                <div class="window-header">
+                    <div class="window-dots">
+                        <div class="dot slot-1 dot-red"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <span>FILE_012_DROP_001.EXE</span>
+                </div>
+                <div class="window-body drop-01">
+                    <div class="crosshair-layer"></div>
+                    <div class="window-overlay">
+                        <div class="window-tag">SOLD OUT</div>
+                        <h3>"MUTATED SILHOUETTE" JEANS</h3>
+                        <p class="window-spec">16.5OZ JAP SELVEDGE / DISTRESSED KNEE APERTURES</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Window 2: Drop 002 -->
+            <div class="cyber-window">
